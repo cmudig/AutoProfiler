@@ -123,15 +123,11 @@ export const DUPLICATES = (
     col_name: string,
     isIndex: boolean,
 ) => {
-    let col_stmt: string;
-    if (isIndex) {
-        col_stmt = ".index.to_series()";
-    } else {
-        col_stmt = `["${col_name}"]`;
-    };
+    const deduplicated = isIndex
+        ? `${df_name}[~${df_name}.index.duplicated()]`
+        : `${df_name}.drop_duplicates(subset=${JSON.stringify(col_name)})`;
     return `${TEXT_EXPORTS}
-# dataframe with duplicate values for ${col_name}
-duplicates = ${df_name}[${df_name}${col_stmt}.duplicated()]`;
+${df_name} = ${deduplicated}`;
 }
 
 
