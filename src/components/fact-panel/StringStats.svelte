@@ -31,7 +31,7 @@
                 {dfName}
                 {colName}
                 {isIndex}
-                tooltipText={'Export duplicate entries to code.'}
+                tooltipText={'Export code to drop duplicates, keeping the first occurrence.'}
             />
         </svelte:fragment>
     </DisplayFact>
